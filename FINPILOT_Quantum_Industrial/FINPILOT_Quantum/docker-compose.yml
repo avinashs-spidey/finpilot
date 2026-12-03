@@ -1,0 +1,11 @@
+services:
+  finpilot:
+    build: .
+    ports: ["8000:8000"]
+    env_file: .env
+    environment:
+      DATABASE_URL: sqlite:////app/data_runtime/finpilot.db
+    volumes: ["finpilot_data:/app/data_runtime"]
+    restart: unless-stopped
+volumes:
+  finpilot_data:

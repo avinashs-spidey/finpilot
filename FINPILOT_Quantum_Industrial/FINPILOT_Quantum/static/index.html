@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#050817">
+  <title>FINPILOT | Quantum Finance OS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <canvas id="universe"></canvas>
+  <div class="scanlines"></div>
+
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#">
+        <span class="brand-mark">Q</span>
+        <span>FIN<span class="cyan">PILOT</span><small>QUANTUM FINANCE OS</small></span>
+      </a>
+
+      <div class="side-label">COMMAND</div>
+      <nav>
+        <button class="nav active" data-view="overview">◈ <span>Overview</span></button>
+        <button class="nav" data-view="copilot">✦ <span>Gemini Copilot</span></button>
+        <button class="nav" data-view="agents">✳ <span>Agent network</span></button>
+        <button class="nav" data-view="transactions">▤ <span>Transactions</span><em class="nav-count hidden" id="navTxBadge">0</em></button>
+        <button class="nav" data-view="budgets">◫ <span>Budget control</span><em class="nav-alert hidden" id="navBudgetAlert" title="Budget exceeded"></em></button>
+        <button class="nav" data-view="goals">◎ <span>Goal missions</span></button>
+        <button class="nav" data-view="activity">⌁ <span>Run history</span></button>
+      </nav>
+
+      <div class="side-bottom">
+        <div class="system-card" id="systemCard">
+          <span class="pulse"></span><span id="systemStatusTitle">SYSTEM NOMINAL</span>
+          <small id="geminiSideBadge">8 AGENTS · CHECKING GEMINI...</small>
+        </div>
+        <button id="motionToggle" class="ghost wide">◌ Motion: ON</button>
+        <div class="profile">
+          <div class="avatar" id="userAvatar">FP</div>
+          <div class="profile-meta">
+            <b id="userName">Guest Operator</b>
+            <small id="userEmail">Local demo mode</small>
+          </div>
+          <button id="logout" class="icon-btn" title="Sign out" aria-label="Sign out">↗</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">PERSONAL FINANCE / AUTONOMOUS INTELLIGENCE</div>
+          <h1 id="pageTitle">Financial command centre</h1>
+        </div>
+        <div class="topbar-right">
+          <div class="topbar-status">
+            <span class="gemini-pill" id="geminiTopBadge">✦ GEMINI: CHECKING</span>
+            <span class="live"><i></i> LIVE SYSTEM</span>
+            <div class="date-chip" id="today"></div>
+          </div>
+          <div class="top-actions">
+            <button id="tourToggleBtn" class="outline-btn" type="button">Demo tour</button>
+            <button id="printReportBtn" class="outline-btn" type="button">Print PDF</button>
+            <button id="settingsBtn" class="outline-btn" type="button">Workspace</button>
+            <button id="demoBtn" class="outline-btn" type="button">▶ Launch Live Demo</button>
+            <div class="top-auth-group" id="authButtonsTop">
+              <a id="signInTopBtn" class="outline-btn link-btn" href="/login">Sign in</a>
+              <a id="registerTopBtn" class="primary link-btn" href="/login?mode=register">Create account</a>
+            </div>
+            <button id="authBtn" class="outline-btn hidden" type="button">● Connected</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- OVERVIEW -->
+      <section class="view" id="view-overview">
+        <article class="panel demo-bar" id="demoShowcase">
+          <div class="demo-bar-head">
+            <div>
+              <div class="eyebrow">INTERACTIVE PROJECT DEMONSTRATION</div>
+              <h3>FINPILOT Quantum + Gemini Walkthrough</h3>
+            </div>
+            <div class="inline-actions">
+              <button type="button" class="outline-btn" id="seedResetBtn">↻ Reset Synthetic Data</button>
+            </div>
+          </div>
+          <div class="demo-steps">
+            <button type="button" class="demo-step" data-demo-step="1"><span>01</span> Load 6-Mo Dataset</button>
+            <button type="button" class="demo-step" data-demo-step="2"><span>02</span> AI Categorise Unknowns</button>
+            <button type="button" class="demo-step" data-demo-step="3"><span>03</span> Inspect Budget Alerts</button>
+            <button type="button" class="demo-step" data-demo-step="4"><span>04</span> Run Gemini Goal Plan</button>
+            <button type="button" class="demo-step" data-demo-step="5"><span>05</span> Ask Gemini Copilot</button>
+          </div>
+        </article>
+
+        <div class="hero-grid">
+          <article class="quantum-card core-card">
+            <div class="card-top">
+              <span class="eyebrow">QUANTUM SUPERVISOR / Q-01</span>
+              <span class="tag" id="coreEngineTag">AUTONOMOUS CORE</span>
+            </div>
+            <div class="core-wrap">
+              <div class="orbit orbit-a"></div>
+              <div class="orbit orbit-b"></div>
+              <div class="orbit orbit-c"></div>
+              <div class="core"><span>Q</span><small>FINPILOT</small></div>
+              <div class="node n1">✳</div>
+              <div class="node n2">◈</div>
+              <div class="node n3">⌁</div>
+              <div class="node n4">◎</div>
+            </div>
+            <div class="core-caption">
+              <b>Intelligence in motion</b>
+              <span>Plan · Delegate · Synthesize · Approve</span>
+            </div>
+          </article>
+
+          <article class="quantum-card balance-card">
+            <div class="card-top">
+              <span class="eyebrow">CASH FLOW SNAPSHOT</span>
+              <span class="tag green">● TRACKING</span>
+            </div>
+            <div class="balance-label">
+              Net cash flow <span class="delta-pill" id="netDeltaPill">—</span>
+            </div>
+            <div class="balance-value" id="netCash">₹0</div>
+            <div class="balance-sub" id="balanceSub">Launch Live Demo or sign in to view live cash flow</div>
+            <div class="bars">
+              <div>
+                <span>INCOME</span>
+                <b id="incomeVal">₹0</b>
+                <i class="bar"><i id="incomeBar" style="width:0%"></i></i>
+              </div>
+              <div>
+                <span>EXPENSES</span>
+                <b id="expenseVal">₹0</b>
+                <i class="bar violet"><i id="expenseBar" style="width:0%"></i></i>
+              </div>
+            </div>
+            <div class="balance-foot">
+              <span>◉ Portfolio telemetry</span>
+              <span id="savingsRate">0% savings rate</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="metric-grid">
+          <div class="metric"><span>TRANSACTIONS</span><b id="txCount">0</b><small>Recorded entries</small></div>
+          <div class="metric"><span>ACTIVE GOALS</span><b id="goalCount">0</b><small>Future milestones</small></div>
+          <div class="metric"><span>BUDGETS SET</span><b id="budgetCount">0</b><small>Monthly guardrails</small></div>
+          <div class="metric"><span>AGENT RUNS</span><b id="runCount">0</b><small>Completed workflows</small></div>
+        </div>
+
+        <div class="analytics-grid">
+          <article class="panel chart-panel">
+            <div class="section-head compact">
+              <div><div class="eyebrow">TEMPORAL FLOW</div><h2>Monthly income vs. expenses</h2></div>
+              <button class="text-btn" data-goto="copilot">Ask Gemini ✦</button>
+            </div>
+            <div id="trendChart" class="chart-box"><p class="muted">Monthly trend appears once transactions are recorded.</p></div>
+          </article>
+
+          <article class="panel chart-panel">
+            <div class="section-head compact">
+              <div><div class="eyebrow">SPENDING TOPOLOGY</div><h2>Expense categories</h2></div>
+              <button class="text-btn" data-goto="transactions">Ledger ↗</button>
+            </div>
+            <div id="categoryChart" class="chart-box"><p class="muted">No expense data yet. Add transactions or launch demo.</p></div>
+          </article>
+        </div>
+
+        <div class="bento-3">
+          <article class="panel">
+            <div class="section-head compact">
+              <div><div class="eyebrow">GUARDRAIL TELEMETRY</div><h2>Budget watch</h2></div>
+              <button class="text-btn" data-goto="budgets">Manage ↗</button>
+            </div>
+            <div id="overviewBudgets" class="mini-list"><p class="muted">No monthly budgets configured yet.</p></div>
+          </article>
+
+          <article class="panel">
+            <div class="section-head compact">
+              <div><div class="eyebrow">MILESTONE TRACKER</div><h2>Active goals</h2></div>
+              <button class="text-btn" data-goto="goals">Manage ↗</button>
+            </div>
+            <div id="overviewGoals" class="mini-list"><p class="muted">No active savings goals yet.</p></div>
+          </article>
+
+          <article class="panel">
+            <div class="section-head compact">
+              <div><div class="eyebrow">RISK &amp; COMMITMENTS</div><h2>Recurring &amp; runway</h2></div>
+              <div class="inline-actions">
+                <span class="tag cyan" id="recurringTotalBadge">₹0/mo</span>
+                <span class="tag green" id="runwayBadge">0 mo</span>
+              </div>
+            </div>
+            <div id="overviewRiskCard" class="mini-list"><p class="muted">Recurring bills &amp; spend anomalies appear after 2+ months of data.</p></div>
+          </article>
+        </div>
+
+        <div class="section-head">
+          <div><div class="eyebrow">MULTI-AGENT INTELLIGENCE</div><h2>Quantum agent constellation</h2></div>
+          <button class="text-btn" data-goto="agents">Explore network ↗</button>
+        </div>
+        <div class="agent-grid" id="agentPreview"></div>
+
+        <div class="lower-grid">
+          <article class="panel">
+            <div class="section-head compact">
+              <div><div class="eyebrow">MISSION CONTROL</div><h2>Goal planning workflow</h2></div>
+              <span class="tag">HUMAN APPROVAL</span>
+            </div>
+            <p class="muted">Dispatch specialist agents to calculate deterministic affordability, risk caps, and Gemini strategy.</p>
+            <form id="planForm" class="plan-grid">
+              <label>Monthly income (₹)<input type="number" id="pIncome" value="60000" min="1" required></label>
+              <label>Monthly expenses (₹)<input type="number" id="pExpenses" value="35000" min="0" required></label>
+              <label>Target amount (₹)<input type="number" id="pTarget" value="200000" min="1" required></label>
+              <label>Timeline (months)<input type="number" id="pMonths" value="12" min="1" max="600" required></label>
+              <button class="primary span2" type="submit">✳ Run agentic planning sequence</button>
+            </form>
+            <div id="planResult" class="result hidden"></div>
+          </article>
+
+          <article class="panel">
+            <div class="section-head compact">
+              <div><div class="eyebrow">SIGNAL FEED</div><h2>System activity</h2></div>
+              <span class="pulse"></span>
+            </div>
+            <div id="activityFeed" class="feed">
+              <div class="feed-item"><i></i><div><b>Quantum core initialised</b><small>Waiting for operator data</small></div></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- GEMINI COPILOT -->
+      <section class="view hidden" id="view-copilot">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">GEMINI AI INTELLIGENCE</div>
+            <h2>Financial Copilot &amp; Health Briefing</h2>
+            <p class="muted">Grounded in your live transactions, budgets, goals, recurring outflows, and anomalies. Deterministic fallback remains active if GEMINI_API_KEY is unset.</p>
+          </div>
+          <button id="refreshInsightsBtn" class="outline-btn">↻ Refresh insights</button>
+        </div>
+
+        <div class="copilot-grid">
+          <article class="panel insights-panel">
+            <div class="section-head compact">
+              <div><div class="eyebrow">PORTFOLIO HEALTH</div><h2>AI Health Briefing</h2></div>
+              <span class="tag" id="insightsEngineTag">ANALYSING</span>
+            </div>
+            <div id="insightsContent" class="insights-body">
+              <p class="muted">Sign in or launch demo, then click "Refresh insights" to generate your financial health score.</p>
+            </div>
+          </article>
+
+          <article class="panel chat-panel">
+            <div class="section-head compact">
+              <div><div class="eyebrow">CONVERSATIONAL ADVISOR</div><h2>Ask FINPILOT Gemini</h2></div>
+              <span class="tag green" id="chatContextBadge">READY</span>
+            </div>
+            <div class="prompt-chips" id="promptChips">
+              <button type="button" class="chip" data-prompt="Analyze my top spending categories and find 2 ways to save more.">Analyze spending leaks</button>
+              <button type="button" class="chip" data-prompt="Are any of my monthly budgets at risk or exceeded?">Audit my budgets</button>
+              <button type="button" class="chip" data-prompt="How can I reach my active savings goals faster without hurting cash flow?">Accelerate goals</button>
+              <button type="button" class="chip" data-prompt="Give me a concise 3-step action plan for this month.">Monthly action plan</button>
+            </div>
+            <div id="chatMessages" class="chat-messages">
+              <div class="chat-msg assistant">
+                <div class="chat-meta">FINPILOT COPILOT</div>
+                <div class="chat-bubble">Hello Operator. Ask me anything about your cash flow, category spending, budget guardrails, or savings missions.</div>
+              </div>
+            </div>
+            <form id="chatForm" class="chat-form">
+              <input id="chatInput" placeholder="Ask about your finances, e.g. 'How much can I safely save this month?'" maxlength="1500" required>
+              <button class="primary" type="submit" id="chatSendBtn">Send ✦</button>
+            </form>
+          </article>
+        </div>
+      </section>
+
+      <!-- AGENTS -->
+      <section class="view hidden" id="view-agents">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">DISTRIBUTED INTELLIGENCE</div>
+            <h2>Agent operations network</h2>
+            <p class="muted">Specialist roles coordinated by a supervisor. Deterministic arithmetic and risk caps pair with Gemini synthesis when configured.</p>
+          </div>
+        </div>
+        <div class="agent-grid full" id="agentGrid"></div>
+        <div class="panel">
+          <h3>Workflow execution model</h3>
+          <div class="workflow">
+            <span>REQUEST</span><b>→</b><span>SUPERVISOR</span><b>→</b><span>SPECIALISTS</span><b>→</b><span>RISK CHECK</span><b>→</b><span>GEMINI SYNTHESIS</span><b>→</b><span>HUMAN APPROVAL</span>
+          </div>
+          <p class="muted">Calculations and risk caps remain deterministic and auditable; Gemini enriches categorisation, strategy commentary, and conversational Q&amp;A. It never executes money movement or trades.</p>
+        </div>
+      </section>
+
+      <!-- TRANSACTIONS -->
+      <section class="view hidden" id="view-transactions">
+        <div class="section-head">
+          <div><div class="eyebrow">LEDGER / CASH MOVEMENT</div><h2>Transactions</h2></div>
+          <div class="inline-actions">
+            <button type="button" id="recategoriseBtn" class="outline-btn">✦ AI Re-categorise "Other"</button>
+            <button type="button" id="exportCsvBtn" class="outline-btn">⇩ Export CSV</button>
+          </div>
+        </div>
+        <div class="panel">
+          <form id="txForm" class="inline-form">
+            <input name="description" placeholder="Description / merchant" required>
+            <input name="amount" type="number" min="0.01" step="0.01" placeholder="Amount ₹" required>
+            <select name="kind">
+              <option value="expense">Expense</option>
+              <option value="income">Income</option>
+            </select>
+            <select name="category" id="txCategorySelect">
+              <option value="">Auto-categorise (AI + Rules)</option>
+              <option value="Housing">Housing</option>
+              <option value="Food">Food</option>
+              <option value="Transport">Transport</option>
+              <option value="Utilities">Utilities</option>
+              <option value="Health">Health</option>
+              <option value="Education">Education</option>
+              <option value="Shopping">Shopping</option>
+              <option value="Entertainment">Entertainment</option>
+              <option value="Subscriptions">Subscriptions</option>
+              <option value="Investments">Investments</option>
+              <option value="Income">Income</option>
+              <option value="Other">Other</option>
+            </select>
+            <input name="occurred_on" type="date">
+            <button class="primary">Add entry</button>
+          </form>
+
+          <div class="upload-row">
+            <label class="upload">⇧ Import CSV<input type="file" id="csvFile" accept=".csv,text/csv" hidden></label>
+            <small class="muted">CSV columns: date, description, amount, type, category (duplicates automatically skipped)</small>
+            <a href="/static/sample_transactions.csv" download>Download sample CSV</a>
+          </div>
+
+          <div class="filter-bar">
+            <input id="txSearch" placeholder="Filter by description...">
+            <select id="txFilterCat"><option value="">All categories</option></select>
+            <select id="txFilterKind">
+              <option value="">All types</option>
+              <option value="expense">Expense</option>
+              <option value="income">Income</option>
+            </select>
+          </div>
+
+          <div class="ledger-summary" id="txSummaryBar"></div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th class="sortable" data-sort="date">DATE <span class="sort-ind">↓</span></th>
+                  <th class="sortable" data-sort="description">DESCRIPTION <span class="sort-ind"></span></th>
+                  <th class="sortable" data-sort="category">CATEGORY <span class="sort-ind"></span></th>
+                  <th>TYPE</th>
+                  <th class="num sortable" data-sort="amount">AMOUNT <span class="sort-ind"></span></th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="txTable">
+                <tr><td colspan="6" class="muted">Sign in and add transactions to populate your ledger.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- BUDGETS -->
+      <section class="view hidden" id="view-budgets">
+        <div class="section-head">
+          <div><div class="eyebrow">SPENDING GUARDRAILS</div><h2>Budget control</h2></div>
+        </div>
+        <div class="summary-cards-3" id="budgetSummaryBar"></div>
+        <div class="panel">
+          <form id="budgetForm" class="inline-form">
+            <input name="category" placeholder="Category e.g. Food" required>
+            <input name="monthly_limit" type="number" min="1" placeholder="Monthly limit ₹" required>
+            <input name="month" id="budgetMonthInput" type="month" required>
+            <button class="primary">Save budget</button>
+          </form>
+          <div id="budgetList" class="budget-list"></div>
+        </div>
+      </section>
+
+      <!-- GOALS -->
+      <section class="view hidden" id="view-goals">
+        <div class="section-head">
+          <div><div class="eyebrow">FUTURE STATE ENGINE</div><h2>Goal missions</h2></div>
+        </div>
+        <div class="summary-cards-3" id="goalSummaryBar"></div>
+        <div class="panel">
+          <form id="goalForm" class="inline-form">
+            <input name="title" placeholder="Goal name" required>
+            <input name="target_amount" type="number" min="1" placeholder="Target ₹" required>
+            <input name="current_amount" type="number" min="0" value="0" placeholder="Saved ₹">
+            <input name="target_date" type="date" required>
+            <button class="primary">Create mission</button>
+          </form>
+          <div id="goalList" class="goal-list"></div>
+        </div>
+
+        <div class="panel">
+          <div class="section-head compact">
+            <div><div class="eyebrow">QUANTITATIVE FORECASTING</div><h2>Scenario &amp; inflation simulator</h2></div>
+          </div>
+          <p class="muted">Model conservative, baseline, inflation-adjusted real purchasing power, and accelerated compounding paths.</p>
+          <form id="simForm" class="sim-grid">
+            <label>Initial saved (₹)<input type="number" id="simInit" value="50000" min="0" required></label>
+            <label>Monthly contribution (₹)<input type="number" id="simMonthly" value="15000" min="1" required></label>
+            <label>Horizon (months)<input type="number" id="simMonths" value="36" min="1" max="600" required></label>
+            <label>Expected return (% p.a.)<input type="number" id="simReturn" value="9.0" min="0" max="30" step="0.5" required></label>
+            <label>Inflation (% p.a.)<input type="number" id="simInflation" value="5.0" min="0" max="20" step="0.5" required></label>
+            <label>Target milestone (₹)<input type="number" id="simTarget" value="800000" min="1"></label>
+            <button class="primary span2" type="submit">✳ Run scenario projection</button>
+          </form>
+          <div id="simMetrics" class="summary-cards-3 mt hidden"></div>
+          <div id="simChart" class="chart-box"></div>
+        </div>
+      </section>
+
+      <!-- ACTIVITY -->
+      <section class="view hidden" id="view-activity">
+        <div class="section-head">
+          <div><div class="eyebrow">OBSERVABILITY</div><h2>Agent run history &amp; audit</h2></div>
+        </div>
+        <div class="panel">
+          <h3>Workflow &amp; AI runs</h3>
+          <div id="runHistory" class="history"></div>
+          <h3 class="mt">Audit trail</h3>
+          <div id="auditHistory" class="history"></div>
+        </div>
+      </section>
+
+      <footer>FINPILOT QUANTUM <span>·</span> DECISION SUPPORT, NOT FINANCIAL ADVICE <span>·</span> NO TRANSACTIONS EXECUTED</footer>
+    </main>
+  </div>
+
+  <!-- Auth Modal -->
+  <div id="authPanel" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="authHeading">
+    <div class="modal-card panel">
+      <div class="modal-head">
+        <div>
+          <div class="eyebrow">OPERATOR ACCESS</div>
+          <h2 id="authHeading">Create your workspace account</h2>
+          <p class="muted">Create an account or sign in to persist transactions, budgets, goals, and Gemini runs.</p>
+        </div>
+        <button type="button" id="authCloseBtn" class="icon-btn" aria-label="Close">✕</button>
+      </div>
+      <div class="auth-tabs" role="tablist">
+        <button type="button" id="authTabRegister" class="auth-tab active">Create account</button>
+        <button type="button" id="authTabLogin" class="auth-tab">Sign in</button>
+      </div>
+      <form id="authForm" class="form-grid">
+        <label>Name<input name="name" placeholder="Your name" required></label>
+        <label>Email<input name="email" type="email" placeholder="you@example.com" required></label>
+        <label class="span2">Password<input name="password" type="password" minlength="10" placeholder="At least 10 characters" required></label>
+        <button class="primary" type="submit">Create account ↗</button>
+        <button type="button" id="authMode" class="outline-btn">Switch to sign in</button>
+        <small id="authMsg" class="error-text span2"></small>
+      </form>
+    </div>
+  </div>
+
+  <!-- Workspace & Security Modal -->
+  <div id="settingsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settingsHeading">
+    <div class="modal-card panel">
+      <div class="modal-head">
+        <div>
+          <div class="eyebrow">SECURITY &amp; PORTABILITY</div>
+          <h2 id="settingsHeading">Workspace controls</h2>
+          <p class="muted">Export your complete ledger JSON, rotate password, and inspect live API telemetry.</p>
+        </div>
+        <button type="button" id="settingsCloseBtn" class="icon-btn" aria-label="Close">✕</button>
+      </div>
+      <div class="settings-section">
+        <div class="settings-row">
+          <div>
+            <b>Full Workspace Export (JSON)</b>
+            <small class="muted">Transactions, budgets, goals, AI runs, and audit logs.</small>
+          </div>
+          <button type="button" id="exportWorkspaceBtn" class="outline-btn">Export JSON</button>
+        </div>
+      </div>
+      <form id="passwordForm" class="form-grid">
+        <label class="span2">Current password<input name="current_password" type="password" required></label>
+        <label class="span2">New password (min 10 chars)<input name="new_password" type="password" minlength="10" required></label>
+        <button class="primary span2" type="submit">Update password</button>
+        <small id="pwdMsg" class="muted span2"></small>
+      </form>
+      <div class="diag-box" id="diagBox">API v3.0.0 · Checking telemetry...</div>
+    </div>
+  </div>
+
+  <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+  <script src="/static/space.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
